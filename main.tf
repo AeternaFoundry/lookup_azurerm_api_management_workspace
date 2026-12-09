@@ -3,5 +3,12 @@ data "azurerm_api_management_workspace" "api_management_workspace_lookup" {
 
   api_management_id = each.value.api_management_id
   name              = each.value.name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
